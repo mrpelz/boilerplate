@@ -38,7 +38,8 @@
     "@istanbuljs/load-nyc-config": {
       "js-yaml": "5.4.3"
     },
-    "eslint": "10.15.0"
+    "cross-spawn": "7.1.2",
+    "eslint": "10.16.0"
   },
   "dependencies": {
     "@commitlint/cli": "21.2.4",
@@ -47,11 +48,11 @@
     "@jest/globals": "30.5.2",
     "@stylistic/eslint-plugin": "6.0.1",
     "@types/eslint": "9.6.1",
-    "@typescript-eslint/eslint-plugin": "8.73.0",
-    "@typescript-eslint/parser": "8.73.0",
-    "@typescript-eslint/types": "8.73.0",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/types": "8.74.0",
     "deepmerge-ts": "8.0.2",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "eslint-import-resolver-typescript": "4.4.5",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-prettier": "5.5.7",
@@ -59,7 +60,7 @@
     "eslint-plugin-unicorn": "80.0.0",
     "husky": "9.1.7",
     "jest": "30.5.2",
-    "lockfile-lint": "5.1.0",
+    "lockfile-lint": "5.1.1",
     "nodemon": "3.1.14",
     "prettier": "3.10.1",
     "semver": "7.8.6",
