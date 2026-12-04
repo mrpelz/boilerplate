@@ -87,9 +87,13 @@ check_lint:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
         - "**/*.{js,ts,tsx}"
+        - "package-lock.json"
+        - "npm-shrinkwrap.json"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       changes:
         - "**/*.{js,ts,tsx}"
+        - "package-lock.json"
+        - "npm-shrinkwrap.json"
   script:
     - make -s check_lint
 
