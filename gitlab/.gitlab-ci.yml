@@ -53,7 +53,7 @@ check_npm_audit:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   allow_failure: true
   script:
-    - make -s check_npm_audit
+    - make -s include_sub_packages=false check_npm_audit
 
 check_npm_outdated:
   stage: check
@@ -62,7 +62,7 @@ check_npm_outdated:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   allow_failure: true
   script:
-    - make -s check_npm_outdated
+    - make -s include_sub_packages=false check_npm_outdated
 
 check_package_json:
   stage: check
