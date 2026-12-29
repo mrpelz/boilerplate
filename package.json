@@ -26,8 +26,9 @@
     },
     "cross-spawn": "7.1.2",
     "serialize-javascript": "7.1.4",
-    "stylelint": "18.1.0",
-    "stylelint-order": "8.1.2"
+    "stylelint": "18.3.0",
+    "stylelint-order": "8.1.2",
+    "webpack": "5.113.0"
   },
   "devDependencies": {
     "@mrpelz/boilerplate-common": "*"
