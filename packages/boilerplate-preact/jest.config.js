@@ -5,7 +5,7 @@ import { deepmerge } from 'deepmerge-ts';
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 const configDownstream = {
   moduleNameMapper: {
-    '^(\\./.+)\\.m?jsx?$': '$1',
+    '^(\\.{1,2}/.+)\\.m?jsx?$': '$1',
   },
 };
 
