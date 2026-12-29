@@ -96,6 +96,9 @@ PKG_REPO_DIRECTORY := $(shell npm pkg get --workspaces=false repository.director
 PACKAGE_LOCK_LINT_ARGS := --empty-hostname false --validate-https --allowed-hosts npm
 ESLINT_ARGS := --ignore-pattern "dist/**/*" --ignore-pattern "node_modules/**/*" --ignore-pattern "$(SUB_PACKAGE_DIR)/**/*"
 
+# native ESM: needed for "import.meta" and ESM-only dependencies
+JEST := NODE_OPTIONS="$${NODE_OPTIONS:+$${NODE_OPTIONS} }--experimental-vm-modules" jest
+
 %:
 	@:
 
@@ -217,7 +220,7 @@ check_package_lock:
 check_test:
 	$(SUB_RUN)
 
-	jest .
+	$(JEST) .
 
 check_typescript:
 	$(SUB_RUN)
@@ -363,4 +366,4 @@ watch_lint:
 	exit 0;
 
 watch_test:
-	jest --watch .
+	$(JEST) --watch .
