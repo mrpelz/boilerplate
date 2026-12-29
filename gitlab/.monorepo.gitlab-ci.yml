@@ -69,8 +69,19 @@ tag:major:
     - git push gitlab_origin "HEAD:${CI_COMMIT_REF_NAME}" --push-option=ci.skip
     - git push gitlab_origin --tags
 
+# In the repository, sub-packages depend on each other with "*", which always is
+# the one next to it. Published packages need exactly the version they were
+# released with: with "*", npm keeps any older one in the lock file of a project,
+# and never takes a prerelease.
+.pin_interdependencies:
+  script:
+    - |
+      sed -ri "s|(\"@${CI_PROJECT_NAMESPACE}/[^\"]+\": )\"\*\"|\1\"${CI_COMMIT_TAG#v}\"|" packages/*/package.json
+    - git --no-pager diff packages/*/package.json
+
 publish:npm:gitlab:
   script:
     - npm config set "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}"
     - npm config set "@${CI_PROJECT_NAMESPACE}:registry=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"
+    - !reference [.pin_interdependencies, script]
     - npm publish --workspaces --tag "${VERSION_TAG}"

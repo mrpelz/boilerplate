@@ -17,4 +17,5 @@ publish:npm:npmjs:
   script:
     - npm config set "//registry.npmjs.org/:_authToken=${BOILERPLATE_PUBLISH_NPM_TOKEN}"
     - npm pkg set --workspaces "repository.url=${BOILERPLATE_PUBLISH_NPM_GIT_URL}"
+    - !reference [.pin_interdependencies, script]
     - npm stage publish --workspaces --access public --tag "${VERSION_TAG}"
