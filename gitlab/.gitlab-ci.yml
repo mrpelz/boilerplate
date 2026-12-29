@@ -140,15 +140,15 @@ check_test:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
-        - "src/**/*.{js,ts,tsx}"
-        - "packages/*/src/**/*.{js,ts,tsx}"
+        - "src/**/*.{cpp,js,ts,tsx}"
+        - "packages/*/src/**/*.{cpp,js,ts,tsx}"
         - "**/tsconfig*.json"
         - "package-lock.json"
         - "npm-shrinkwrap.json"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       changes:
-        - "src/**/*.{js,ts,tsx}"
-        - "packages/*/src/**/*.{js,ts,tsx}"
+        - "src/**/*.{cpp,js,ts,tsx}"
+        - "packages/*/src/**/*.{cpp,js,ts,tsx}"
         - "**/tsconfig*.json"
         - "package-lock.json"
         - "npm-shrinkwrap.json"
